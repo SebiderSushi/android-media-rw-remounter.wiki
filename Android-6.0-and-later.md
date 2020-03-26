@@ -7,6 +7,8 @@ In these cases, it is fairly simple, easy and unimpactful to run `mount -o remou
 `mask=7` has been chosen to match the `mask` option used for the internal emulated storage as observed on several devices running `LineageOS 15.1`, `LineageOS 16.0` and `LineageOS 17.1` respectively.  
 Instead of this, `mask=2` could be used to only allow the write permission bit for `group` while leaving the mask of the permission bits for `others` unchanged if compared to `mask=18`.
 
+Since only necessary parameters are changed, this method achieves complete compatibility with most, if not all apps and allows to use permission aware filesystems like ext4 or f2fs, since their permissions are masked consistently under `/storage`.
+
 To make the write access apply to all apps (which hold the storage access permission), it is necessary to make changes to the mountpoints under `/mnt/runtime` as android uses these directories to mount the appropriate "view" to `/storage` depending on the app to wich it is presented. A change directly to `/storage` will only affect one given view and will be discarded as soon as the view is reconsructed from `/mnt/runtime`.[2][3][4]  
 This was impemented with android 6 as it became necessary to apply storage permission changes at run time due to the new, user facing runtime permissions.  
 The old approach, which managed write access solely using group membership, wasn't versatile enough to allow for such rapid changes.[4]
