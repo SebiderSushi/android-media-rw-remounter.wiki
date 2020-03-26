@@ -1,4 +1,4 @@
-Currently, only android 8.0. or later is supported.
+Currently, only android 8.0 or later is supported.
 
 The remounter leverages the fact that `/system/bin/sdcard`[1], the binary implementating `sdcardfs` which is used to emulated shared storages, uses the mount option `mask=18` to elimitante the write access permission bits for `group` and `others`. The `mask=18` option has not been observed on devices running android 6 to 7.1, thus lacking an obvious contact point where write access can be enabled by simple remounting without changing a bunch of other stuff.  
 Otherwise, there are currently no known relevant differences between android 6 to 7.1 and android 8.0 or later.
