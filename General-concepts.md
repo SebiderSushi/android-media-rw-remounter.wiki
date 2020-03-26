@@ -1,4 +1,4 @@
-At least from android 4.4 onwards, AOSP (Android open source project) mounts external devices directly to `/mnt/media_rw/$STATIC_ID`. Android attempts to use the filesystem UUID in place of `$STATIC_ID` but will fall back to <something else> if it cannot acquire the UUID. [verifications needed; also pre android 6 `/mnt/media_rw/sdcard1` something something]
+At least from android 4.4 onwards, AOSP (Android open source project) mounts external devices directly to `/mnt/media_rw/$STATIC_ID`. Android attempts to use the filesystem UUID in place of `$STATIC_ID` but will fall back to \<something else\> if it cannot acquire the UUID. [verifications needed; also pre android 6 `/mnt/media_rw/sdcard1` something something]
 
 To produce the shared storage views for external media devices or the internal shared storage, android binds them to mountpoints under `/storage` by emulating a FAT filesystem. This takes care of POSIX permissions, as it is desired to ignore them on a shared storage device.
 
