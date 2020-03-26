@@ -1,6 +1,6 @@
 Currently, only android 8.0. or later is supported.
 
-The remounter leverages the fact that `/system/bin/sdcard`[1], the binary implementating `sdcardfs` which is used to emulated shared storages, uses the mount option `mask=18` to elimitante the write access permission bits for `group` and `others`.
+The remounter leverages the fact that `/system/bin/sdcard`[1], the binary implementating `sdcardfs` which is used to emulated shared storages, uses the mount option `mask=18` to elimitante the write access permission bits for `group` and `others`. The `mask=18` option has not been observed on devices running android 6 to 7.1, thus lacking an obvious contact point where write access can be enabled by simple remounting without changing a bunch of other stuff.
 
 In these cases, it is fairly simple, easy and unimpactful to run `mount -o remount,mask=7 /mnt/runtime/write/$SD_CARD_FS_UUID`. The `mask=7` mount option eliminates the read, write and execute permission bits for `others`.  
 `mask=7` has been chosen to math the `mask` option used for the internal emulated storage as observed on several devices running `LineageOS 15.1`, `LineageOS 16.0` and `LineageOS 17.1` respectively.  
