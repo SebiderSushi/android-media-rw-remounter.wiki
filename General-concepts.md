@@ -11,5 +11,5 @@ It might ultimately depend on you device OEM as to how they implement the compon
 
 
 Links:  
-[1][Android replacing FUSE with sdcardfs](https://www.xda-developers.com/nexus-pixel-devices-migrate-to-sdcardfs-in-android-o/)
+[1][Android replacing FUSE with sdcardfs](https://www.xda-developers.com/nexus-pixel-devices-migrate-to-sdcardfs-in-android-o/)  
 [2][sdcardfs technicalities about performance](https://www.xda-developers.com/diving-into-sdcardfs-how-googles-fuse-replacement-will-reduce-io-overhead/)
